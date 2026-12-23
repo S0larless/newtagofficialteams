@@ -86,7 +86,7 @@ const wrap=document.querySelector(".wrap"),root=document.documentElement;
 let intro=true,go=false,t0,top,hero,off=0,D=0;
 if(intro){history.scrollRestoration="manual";scrollTo(0,0);root.style.overflow="hidden";wrap.style.visibility="hidden";top=limb(0,Math.min(W*.21,190),Math.min(48,W*.12))}
 function done(){if(!intro)return;document.getElementById("c").style.opacity=1;intro=false;off=0;wrap.style.transform=wrap.style.visibility=wrap.style.opacity="";scrollTo(0,0);root.style.overflow=""}
-const start=()=>go=true;addEventListener("touchmove",e=>{if(intro)e.preventDefault()},{passive:false});addEventListener("wheel",e=>{if(intro)e.preventDefault()},{passive:false});addEventListener("click",start);addEventListener("keydown",start);
+const start=()=>go=true;addEventListener("touchmove",e=>{if(intro)e.preventDefault()},{passive:false});addEventListener("wheel",e=>{if(intro)e.preventDefault()},{passive:false});addEventListener("click",start);addEventListener("pointerup",start);addEventListener("touchend",start);addEventListener("keydown",start);
 function camera(t){if(!go)t0=t;const s=t-t0,q=Math.min(Math.max((s-.2)/1.8,0),1),k=q*q*(3-2*q);D=H*2.4;const cam=D*k;off=D-cam;
 wrap.style.transform=`translateY(${off}px)`;wrap.style.visibility=q>.6?"visible":"hidden";wrap.style.opacity=Math.min(Math.max((q-.6)/.3,0),1);
 tips=[];x.save();x.translate(0,-cam);branch(top,-24,H*.2,0,t);x.restore();
