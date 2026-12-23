@@ -34,6 +34,7 @@ body{background:radial-gradient(circle at 50% 0,#4a2318,#22100c 75%) fixed}
 a.dc{background:#ff8a33;color:#2a120a;font-weight:700;border:2px solid #ffc37a;border-radius:0;box-shadow:0 7px #8a2a14}
 a.dc:hover{box-shadow:0 7px #8a2a14,0 0 24px #ff8a33}a.dc:active{translate:0 5px;box-shadow:0 2px #8a2a14}
 #t{pointer-events:none}.head h1,.head p{text-shadow:0 0 12px #000,4px 4px #8a2a14}
+html,body,canvas,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 </style></head><body>
 <canvas id="c"></canvas>
 <canvas id="t"></canvas>
@@ -97,7 +98,7 @@ x.globalAlpha=1;
 const m=Math.min(q*2.5,1),e=Math.max(q-.75,0)*4,X=hero.x+(W/2+Math.sin(s*1.8)*W*.22-hero.x)*m,Y=hero.y+(H*.5-hero.y)*m+e*e*H*.65;
 leaf(X+(s<.2?Math.sin(s*22)*s*3:0),Y,.4+Math.sin(s*2.2)*1.1*m,Math.min(W*.17,80),0,1-m*(1-Math.cos(s*2.6)));
 if(!go){const g=x.createRadialGradient(X,Y,4,X,Y,56);g.addColorStop(0,`rgba(255,214,140,${.45+Math.sin(t*3)*.15})`);g.addColorStop(1,"#ffd68c00");x.fillStyle=g;x.fillRect(X-56,Y-56,112,112);leaf(X,Y,.4,Math.min(W*.17,80),0);
-x.font="11px Silkscreen,monospace";x.textAlign="center";x.shadowColor="#000";x.shadowBlur=6;x.fillStyle="#ffe2bd";x.fillText("tap the leaf",X,Y+56);x.shadowBlur=0}
+x.font="11px Silkscreen,monospace";x.textAlign="center";x.shadowColor="#000";x.shadowBlur=6;x.fillStyle="#ffe2bd";x.fillText("tap the leaf · v3",X,Y+56);x.shadowBlur=0}
 document.getElementById("c").style.opacity=k;
 if(s>2)done()}
 function draw(ms){const t=ms/1000,dt=Math.min(t-last,.05);last=t;x.clearRect(0,0,W,H);x.lineCap="round";if(intro)camera(t);tips=[];if(off<H){x.save();x.translate(0,off);branch(tree,W*.03,H+10,0,still?0:t);x.restore()}
